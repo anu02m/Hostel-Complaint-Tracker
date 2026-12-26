@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const jwt = require('jsonwebtoken');
 
 const app = express();
 app.use(cors(), express.json());
@@ -16,6 +17,10 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ message: 'Something went wrong' });
 });
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => app.listen(process.env.PORT, () => console.log('API running')))
-  .catch((err) => { console.error(err); process.exit(1); });
+if (require.main === module) {
+  mongoose.connect(process.env.MONGO_URI)
+    .then(() => app.listen(process.env.PORT, () => console.log('API running')))
+    .catch((err) => { console.error(err); process.exit(1); });
+}
+
+module.exports = app;

@@ -10,6 +10,8 @@ const send = (res, user, code = 200) => {
 
 router.post('/signup', async (req, res) => {
   const { name, email, password } = req.body || {};
+  if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+    return res.status(400).json({ message: 'Enter a valid email' });
   if (typeof password !== 'string' || password.length < 6)
     return res.status(400).json({ message: 'Password needs at least 6 characters' });
   const user = await User.create({ name, email, password: await bcrypt.hash(password, 10) });
